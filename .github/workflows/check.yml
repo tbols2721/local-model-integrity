@@ -1,0 +1,22 @@
+name: Offline integrity checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Source inventory and syntax
+        run: python3 .github/ci/source-check.py
+      - name: Scan tracked snapshot for secrets (redacted)
+        run: bash .github/ci/secret-scan.sh
+      - name: Synthetic tests
+        run: python3 -m unittest discover -s tests -v

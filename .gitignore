@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+model/
+models/
+weights/
+snapshots/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.npz
+*.log
+manifest.json
