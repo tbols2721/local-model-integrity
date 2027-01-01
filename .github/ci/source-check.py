@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 EXPECTED = {
-    ".gitignore", "AGENTS.md", "README.md", "model_integrity.py",
+    ".gitignore", "AGENTS.md", "README.md", "PIPELINE.md", "model_integrity.py",
     "tests/test_model_integrity.py", ".github/workflows/check.yml",
     ".github/ci/source-check.py", ".github/ci/secret-scan.sh",
 }
